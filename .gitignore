@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+dist/
+package-lock.json
+
+# Environment
+.env
+
+# Logs
+logs/*.log
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# PTS venv
+scripts/pts/venv/
+scripts/pts/__pycache__/
+
+# PTS config (contains API tokens)
+scripts/pts/pts_config.json
+
+# Claude Code artifacts
+.claude/

@@ -1,0 +1,8 @@
+{
+  "_说明": "复制此文件为 pts_config.json 并填入你的真实配置",
+  "pts_api_token": "pt_你的PTS令牌",
+  "pts_api_base_url": "http://api.in.chaitin.net/pts/query",
+  "llm_api_key": "sk-你的LLM密钥",
+  "llm_base_url": "https://api.anthropic.com",
+  "llm_model": "deepseek-v4-pro"
+}

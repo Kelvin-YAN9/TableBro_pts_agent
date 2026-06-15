@@ -1,0 +1,41 @@
+{
+  "name": "dingtalk-ai-bot",
+  "version": "1.0.0",
+  "description": "钉钉 AI 智能机器人 — 集成 PTS 工时系统、代码审查、Shell 命令、文件操作",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "watch": "ts-node-dev --respawn src/index.ts",
+    "setup-pts": "cd scripts/pts && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt"
+  },
+  "keywords": [
+    "dingtalk",
+    "bot",
+    "ai",
+    "pts",
+    "work-hours",
+    "stream",
+    "claude",
+    "openai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "dingtalk-stream": "^2.1.5",
+    "openai": "^4.0.0",
+    "pino": "^8.0.0",
+    "pino-pretty": "^10.0.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "ts-node-dev": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

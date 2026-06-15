@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# PTS CLI — 自然语言驱动的 PTS 操作工具
+# 用法: ./pts_cli "帮我查询今天的工单"
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# Activate virtual environment
+if [ -f "$SCRIPT_DIR/venv/bin/activate" ]; then
+    source "$SCRIPT_DIR/venv/bin/activate"
+fi
+
+if [ $# -eq 0 ]; then
+    echo "用法: ./pts_cli <自然语言请求>"
+    echo ""
+    echo "示例:"
+    echo '  ./pts_cli "帮我查询我的工单列表"'
+    echo '  ./pts_cli "帮我填写下今天的工时"'
+    echo '  ./pts_cli "查询产品交付的状态"'
+    echo ""
+    echo "首次使用请先创建配置文件 pts_config.json："
+    echo '  cp pts_config.example.json pts_config.json'
+    echo "  然后编辑 pts_config.json 填入你的 API 令牌和密钥"
+    echo ""
+    echo "配置文件包含以下项："
+    echo "  pts_api_token   - PTS API 令牌 (必填)"
+    echo "  llm_api_key     - LLM API 密钥 (必填)"
+    echo "  pts_api_base_url - PTS API 地址 (可选，有默认值)"
+    echo "  llm_base_url    - LLM API 地址 (可选，有默认值)"
+    echo "  llm_model       - 使用的模型 (可选，默认 deepseek-v4-pro)"
+    echo ""
+    echo "可选参数:"
+    echo "  --refresh-schema  - 强制刷新 Schema 缓存"
+    exit 0
+fi
+
+export PYTHONPATH="$SCRIPT_DIR:$PYTHONPATH"
+exec "$SCRIPT_DIR/venv/bin/python3" -m pts_cli_lib.main "$@"
